@@ -90,8 +90,8 @@ We welcome contributions! Please follow these guidelines:
 
 - 📚 [Scalekit Documentation](https://docs.scalekit.com)
 - 🔧 [API Reference](https://docs.scalekit.com/apis/)
-- 🚀 [Full Stack Auth Quickstart](https://docs.scalekit.com/fsa/quickstart/)
-- 🔗 [SSO Integration Guide](https://docs.scalekit.com/sso/quickstart/)
+- 🚀 [Full Stack Auth Quickstart](https://docs.scalekit.com/authenticate/fsa/quickstart/)
+- 🔗 [SSO Integration Guide](https://docs.scalekit.com/authenticate/sso/add-modular-sso/)
 - 💬 [Community Examples](https://github.com/orgs/scalekit-developers/repositories)
 - ⚡ [Node.js SDK](https://github.com/scalekit-inc/scalekit-sdk-node)
 

@@ -18,18 +18,18 @@ const redirectUri = 'http://localhost:3000/from-scalekit/callback';
 let scalekit;
 try {
   scalekit = new Scalekit(
-    process.env.SCALEKIT_ENV_URL,
+    process.env.SCALEKIT_ENVIRONMENT_URL,
     process.env.SCALEKIT_CLIENT_ID,
     process.env.SCALEKIT_CLIENT_SECRET
   );
-  console.log('ScaleKit initialized successfully');
+  console.log('Scalekit initialized successfully');
 } catch (error) {
   if (error.code === 'ERR_INVALID_URL') {
-    console.error('\n❌ ScaleKit Environment URL is invalid or missing!');
+    console.error('\n❌ Scalekit Environment URL is invalid or missing!');
     console.error(
-      'Please check your .env file and ensure SCALEKIT_ENV_URL is set correctly.'
+      'Please check your .env file and ensure SCALEKIT_ENVIRONMENT_URL is set correctly.'
     );
-    console.error('Example: SCALEKIT_ENV_URL=https://api.scalekit.com\n');
+    console.error('Example: SCALEKIT_ENVIRONMENT_URL=https://api.scalekit.com\n');
   } else {
     console.error('Failed to initialize Scalekit:', error.message);
   }
@@ -312,7 +312,7 @@ app.get('/from-scalekit/callback', async (req, res) => {
   }
 
   try {
-    // Get tokens from ScaleKit
+    // Get tokens from Scalekit
     const { user, idToken } = await scalekit.authenticateWithCode(
       code,
       redirectUri

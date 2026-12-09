@@ -6,7 +6,7 @@ Firebase and Scalekit can be integrated in multiple ways depending on what you p
 
 ### Option 1: Configure Scalekit as an OIDC Provider on Firebase
 1. If you are already using Firebase Identity Platform, then this method will be the easiest to implement. All you need to do is configure Scalekit as an OIDC Provider in your Firebase Console and instruct Firebase to choose this provider whenever your customers want to login via SSO. 
-2. This documentation clearly articulates how to configure Scalekit as an OpenID provider with Firebase. <https://docs.scalekit.com/integrations/firebase>
+2. This documentation clearly articulates how to configure Scalekit as an OpenID provider with Firebase. <https://docs.scalekit.com/guides/integrations/auth-systems/firebase/>
 3. In the App.js file, you can follow - signInwithScalekit() to see how this works.
 
 ### Option 2: Direct SSO Implementation with Custom Tokens on Firebase

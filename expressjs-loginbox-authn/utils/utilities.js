@@ -71,7 +71,7 @@ export function validateEnvironmentVariables() {
 
     return scalekit;
   } catch (error) {
-    console.error('\n❌ Error initializing ScaleKit:', error.message);
+    console.error('\n❌ Error initializing Scalekit:', error.message);
     console.error('\nPlease check:');
     console.error('1. Your SCALEKIT_ENVIRONMENT_URL is correct');
     console.error(
