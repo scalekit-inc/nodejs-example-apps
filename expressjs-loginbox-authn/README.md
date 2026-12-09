@@ -9,19 +9,9 @@ For more screenshots, see the [screenshots folder](public/images).
 ## Clone this folder
 
 ```bash
-git clone --filter=blob:none --no-checkout git@github.com:scalekit-developers/nodejs-example-apps.git
-cd nodejs-example-apps
-git sparse-checkout init --cone
-git sparse-checkout set expressjs-loginbox-authn
-git checkout main  # or the branch you want
+git clone https://github.com/scalekit-inc/nodejs-example-apps.git
+cd nodejs-example-apps/expressjs-loginbox-authn
 ```
-
-<details>
-<summary>More details on cloning the repo</summary>
-
-- This specifically clones the expressjs-loginbox-authn folder and not the entire repo.
-- VSCode contributors have to enable `git.openRepositoryInParentFolders` in settings.
-</details>
 
 ## Features
 
