@@ -30,7 +30,7 @@ The WorkOS side needs a WorkOS account and the three `WORKOS_` values. Setup for
 | Name | Where to get it | Required |
 |---|---|---|
 | `SCALEKIT_ENVIRONMENT_URL`, `SCALEKIT_CLIENT_ID`, `SCALEKIT_CLIENT_SECRET` | app.scalekit.com → Developers → Settings → API Credentials. The developer pastes these | yes |
-| `PORT` | Listen port. Keep the sample `3000`. An empty value is kept; on Node 26 `listen` throws `ERR_SOCKET_BAD_PORT` | yes |
+| `PORT` | Listen port. Keep the sample `3000`: the redirect URIs are hard-coded to port 3000, and an empty value makes `listen` throw `ERR_SOCKET_BAD_PORT` | yes |
 | `NODE_ENV` | `development` or `production`. Sample `development` | no |
 | `SESSION_SECRET` | Any long random string. Signs the session cookie | yes |
 | `DEMO_USER_EMAIL` | Email of the local demo user (the email and password form). Sample `demo@example.com` | yes |
@@ -57,7 +57,7 @@ npm start
 - Change the Scalekit redirect: edit the hard-coded `redirectUri` and register the same value in the dashboard. `PORT` does not change it.
 
 ## Gotchas
-- `redirect_uri` mismatch: the Redirect URI in `.env` must match the dashboard entry exactly, including the port and path.
+- `redirect_uri` mismatch: the dashboard entry must be exactly the Redirect URI above, including the port and path.
 - The Scalekit redirect is hard-coded to `http://localhost:3000/from-scalekit/callback`. Changing `PORT` does not change it, so keep `PORT=3000`. An empty `PORT=` is not the same as unset: `??` keeps the empty string, and on Node v26.14.0 `listen` throws `ERR_SOCKET_BAD_PORT`.
 - `POST /sso-login` sets `options.domain`. In `@scalekit-sdk/node` 2.24.0, `AuthorizationUrlOptions` (`lib/types/scalekit.d.ts`) names that field `domainHint`. The SDK reads `domainHint` and sends both `domain_hint` and `domain`. It does not read `domain`, so this example's Scalekit authorize URL has no domain parameter. Left as the example wrote it.
 - An `@example.com` login never reaches Scalekit. Use `@example.org` for the simulator.

@@ -53,7 +53,7 @@ npm start
 - Change the redirect: edit the hard-coded `redirectUri` and register the same value in the dashboard. `PORT` does not change it.
 
 ## Gotchas
-- `redirect_uri` mismatch: the Redirect URI in `.env` must match the dashboard entry exactly, including the port and path.
+- `redirect_uri` mismatch: the dashboard entry must be exactly the Redirect URI above, including the port and path.
 - The Redirect URI is hard-coded to `http://localhost:3000/callback` in `server.js`. Changing `PORT` does not change it, so keep `PORT=3000`.
 - `npm run build:css` runs Tailwind with `--watch` and keeps running. The setup line above builds the CSS once instead.
 - `public/css/output.css` is gitignored. The page has no styles until the one-shot Tailwind line has run.
