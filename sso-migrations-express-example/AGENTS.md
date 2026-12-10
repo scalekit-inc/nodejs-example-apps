@@ -48,18 +48,18 @@ npm start
 `Scalekit initialized successfully`, then `Server is running in development mode on port 3000`. Submitting an `@example.org` email on http://localhost:3000/sso-login redirects to `https://<your-env>/oauth/authorize?…`. After the simulator login, the app redirects to `/profile` and shows the name, email and decoded ID token. An `@example.com` email redirects to WorkOS instead.
 
 ## Scalekit calls
-`new Scalekit(envUrl, clientId, clientSecret)` from `@scalekit-sdk/node`. `getAuthorizationUrl(redirectUri, { loginHint, domain })` on `POST /sso-login` for domains that are not routed to WorkOS. `authenticateWithCode(code, redirectUri)` on `GET /from-scalekit/callback`. WorkOS uses `@workos-inc/node` `sso.getAuthorizationUrl` for `@example.com` and `@megasoft.com`.
+`new Scalekit(envUrl, clientId, clientSecret)` from `@scalekit-sdk/node`. `getAuthorizationUrl(redirectUri, { loginHint, domainHint })` on `POST /sso-login` for domains that are not routed to WorkOS. `authenticateWithCode(code, redirectUri)` on `GET /from-scalekit/callback`. WorkOS uses `@workos-inc/node` `sso.getAuthorizationUrl` for `@example.com` and `@megasoft.com`.
 
 ## How to adapt
 - Add a scope: set `options.scopes` (an array) in the Scalekit branch of `POST /sso-login`. Unset, the SDK sends `openid profile email`.
 - Send `@example.com` to Scalekit anyway: the route checks the header `x-force-sk-route: yes` before the WorkOS domain list.
-- Force an organization or connection: set `options.organizationId` or `options.connectionId`. The SDK option for a domain is `domainHint`, not `domain`. See Gotchas.
+- Force an organization or connection: set `options.organizationId` or `options.connectionId`.
 - Change the Scalekit redirect: edit the hard-coded `redirectUri` and register the same value in the dashboard. `PORT` does not change it.
 
 ## Gotchas
 - `redirect_uri` mismatch: the dashboard entry must be exactly the Redirect URI above, including the port and path.
 - The Scalekit redirect is hard-coded to `http://localhost:3000/from-scalekit/callback`. Changing `PORT` does not change it, so keep `PORT=3000`. An empty `PORT=` is not the same as unset: `??` keeps the empty string, and on Node v26.14.0 `listen` throws `ERR_SOCKET_BAD_PORT`.
-- `POST /sso-login` sets `options.domain`. In `@scalekit-sdk/node` 2.24.0, `AuthorizationUrlOptions` (`lib/types/scalekit.d.ts`) names that field `domainHint`. The SDK reads `domainHint` and sends both `domain_hint` and `domain`. It does not read `domain`, so this example's Scalekit authorize URL has no domain parameter. Left as the example wrote it.
+- The domain option is `domainHint`. `@scalekit-sdk/node` 2.24.0 ignores an option named `domain`. From `domainHint` it sends both `domain_hint` and `domain` on the authorize URL.
 - An `@example.com` login never reaches Scalekit. Use `@example.org` for the simulator.
 - `npm run build:css` runs Tailwind with `--watch` and keeps running. The setup line above builds the CSS once instead.
 - `public/css/output.css` is gitignored. The page has no styles until the one-shot Tailwind line has run.

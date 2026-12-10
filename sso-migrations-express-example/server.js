@@ -52,7 +52,7 @@ const orgsOfWorkos = [
   {
     domain: 'megasoft.com',
     organizationId:
-      process.env.WORKOS_ORG_ID || 'org_01K365D5XXSYX9Y26FBM70GK8K',
+      process.env.WORKOS_ORG_ID || 'org_000000000000000000',
     label: 'WorkOS Organization',
   },
   {
@@ -228,7 +228,7 @@ app.post('/sso-login', (req, res) => {
   if (shouldForceScalekit) {
     let options = Object.create({});
     options['loginHint'] = email;
-    options['domain'] = domain; // Add domain parameter for Scalekit
+    options['domainHint'] = domain; // Add domain hint for Scalekit
     // Remove organizationId and use domain-based discovery instead
     // options['organizationId'] = 'org_86863029123154451';
 
@@ -279,7 +279,7 @@ app.post('/sso-login', (req, res) => {
     // Use Scalekit for other domains
     let options = Object.create({});
     options['loginHint'] = email;
-    options['domain'] = domain; // Add domain parameter for Scalekit
+    options['domainHint'] = domain; // Add domain hint for Scalekit
     // Remove organizationId and use domain-based discovery instead
     // options['organizationId'] = 'org_86863029123154451';c
 
