@@ -54,7 +54,7 @@ npm start
 - Force an organization or connection: set `organizationId`, `connectionId` or `loginHint` on the options object. The route already sets `prompt` to `create`.
 
 ## Gotchas
-- `redirect_uri` mismatch: the Redirect URI in `.env` must match the dashboard entry exactly, including the port and path.
+- `redirect_uri` mismatch: the dashboard entry must be exactly the Redirect URI above, including the port and path.
 - The Redirect URI is hard-coded to `http://localhost:3000/api/callback` in `server.js`. Changing `PORT` does not change it, so keep `PORT=3000`.
 - `utils/utilities.js` exits at startup when the three `SCALEKIT_` values miss the prefixes above. The samples in `.env.example` keep those prefixes.
 - `public/css/output.css` is gitignored. `npm run build:css` writes it once and exits. The page has no styles until that line has run.
