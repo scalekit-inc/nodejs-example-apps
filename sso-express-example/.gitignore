@@ -37,3 +37,7 @@ temp/
 
 # Debug
 .debug/
+
+# Skill install from the README prompt
+.agents/
+skills-lock.json
